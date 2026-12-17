@@ -492,10 +492,10 @@ song2021_calls_short <- song2021_calls %>%
   ) %>%
   dplyr::distinct()
 
+input_folder_batyrev_data <- file.path(this.dir, "QC_permutation_test")
 
-stratified_test_qc_n50_best_experiments_FDR <- readxl::read_excel(
-  "C:/Users/Batyrev/Documents/GitHub/methylation_vs_chromatin_vs_ChIP/Encode3/QC_permutation_test/stratified_test_qc_n50_best_experiments_FDR.xlsx"
-)
+stratified_test_qc_n50_best_experiments_FDR <- readxl::read_excel(file.path(input_folder_batyrev_data,"stratified_test_qc_n50_best_experiments_FDR.xlsx"
+))
 
 
 library(dplyr)
@@ -757,6 +757,34 @@ hu2013_positive_results_raw <- hu2013_results_raw %>%
     )
   ) %>%
   dplyr::select(protein)
+
+
+hu2013_positive_results_call <- hu2013_results_raw %>%
+  dplyr::filter(
+    stringr::str_detect(
+      Hu2013_mCpG_screen,
+      "^mCpG_preferential_hit"
+    )
+  )
+
+all_methylation_results_raw_2 <- list(
+  our_results_raw[,c(1,2)],
+  yin2017_results_raw,
+  jams2022_results_raw,
+  miodownik2025_results_raw,
+  luo2021_results_raw,
+  hu2013_positive_results_call,
+  grau2023_results_raw,
+  song2021_results_raw[,c(1,3)],
+  kaluscha2022_fig5b_results_raw
+) %>%
+  purrr::reduce(
+    dplyr::full_join,
+    by = "protein"
+  ) %>%
+  dplyr::arrange(protein)
+
+
 
 external_proteins_positive <- dplyr::bind_rows(
   yin2017_results_raw %>% dplyr::select(protein),
@@ -1062,18 +1090,23 @@ motif_consistency_table %>%
   ) %>%
   print(n = Inf, width = Inf)
 
+# state1_protein_results <- readRDS(file = file.path(input_folder_batyrev_data,"state1_protein_summary.rds"))
+# 
+# # Identity of the higher-methylation protein in the final state-1 analysis
+# state1_protein_results %>%
+#   filter(protein_result == "significant_higher_methylation") %>%
+#   print(n = Inf, width = Inf)
 
-# Identity of the higher-methylation protein in the final state-1 analysis
-state1_protein_results %>%
-  filter(protein_result == "significant_higher_methylation") %>%
-  print(n = Inf, width = Inf)
+# literature_comparison %>%
+#   count(
+#     source,
+#     literature_call,
+#     Batyrev_methylation_call,
+#     name = "n_proteins"
+#   ) %>%
+#   arrange(source, literature_call, Batyrev_methylation_call) %>%
+#   print(n = Inf, width = Inf)
 
-literature_comparison %>%
-  count(
-    source,
-    literature_call,
-    Batyrev_methylation_call,
-    name = "n_proteins"
-  ) %>%
-  arrange(source, literature_call, Batyrev_methylation_call) %>%
-  print(n = Inf, width = Inf)
+
+### 
+# stratified_test_qc_n50_best_experiments_FDR[stratified_test_qc_n50_best_experiments_FDR$protein %in% our_unique_proteins$protein

@@ -1376,3 +1376,33 @@ unique(stratified_test_qc_n50_best_experiments$protein[stratified_test_qc_n50_be
 # REST significant_negative  outlier:  REST.H12CORE.0.P.B              18       A549    ENCFF871AVP    GM12878    ENCFF348LKE       147       150          0.118382048           0.00606      0.0137661493 significant_positive
 # ZBTB40 significant_positive outlier: ZBT40.H12CORE.0.P.B               2      HepG2    ENCFF703AUF       K562    ENCFF745YDH        79        88         -0.077510311           0.02306      0.0440921106 significant_negative
 # ZNF121 significant_negative outlier : ZNF121  ZN121.H12CORE.0.P.B              18      HepG2    ENCFF817UOJ       K562    ENCFF650DWZ       556       955          0.092266522           0.00006      0.0002094495 significant_positive
+
+
+# State 1 results
+saveRDS(state1_results,
+        file = file.path(output_folder, "state1_results.rds"))
+
+saveRDS(state1_protein_summary,
+        file = file.path(output_folder, "state1_protein_summary.rds"))
+
+saveRDS(state1_protein_counts,
+        file = file.path(output_folder, "state1_protein_counts.rds"))
+
+# Protein summaries across all retained states
+saveRDS(protein_sig_summary_FDR,
+        file = file.path(output_folder, "protein_sig_summary_FDR.rds"))
+
+# Contradictory results across all retained states
+saveRDS(contradictory_proteins_FDR,
+        file = file.path(output_folder, "contradictory_proteins_FDR.rds"))
+
+saveRDS(contradictory_rows_FDR,
+        file = file.path(output_folder, "contradictory_rows_FDR.rds"))
+
+# Final FDR-based consistency
+saveRDS(consistency_best_exp_n50,
+        file = file.path(output_folder, "consistency_best_exp_n50.rds"))
+
+# Selected experiments and their Jaccard statistics
+saveRDS(best_experiment_by_median_jaccard_n50,
+        file = file.path(output_folder, "best_experiment_by_median_jaccard_n50.rds"))
